@@ -1,0 +1,229 @@
+﻿@model Employee_Task_Api.MVC.Models.EmployeeVM
+@{
+    ViewData["Title"] = "Add Employee";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form id="employee-form" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-md-6">
+            <label asp-for="FirstName"></label>
+            <input asp-for="FirstName" class="form-control" />
+
+            <label asp-for="LastName"></label>
+            <input asp-for="LastName" class="form-control" />
+
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" />
+
+            <label asp-for="Phone"></label>
+            <input asp-for="Phone" class="form-control" />
+
+            <label asp-for="Address"></label>
+            <textarea asp-for="Address" class="form-control"></textarea>
+        </div>
+
+        <div class="col-md-6">
+            <label>Country</label>
+            <select asp-for="CountryId" class="form-control" id="CountryId">
+                <option value="">-- Select Country --</option>
+                @foreach (var c in Model.Countries ?? Enumerable.Empty<Employee_Task_Api.MVC.Models.CountryVM>())
+                {
+                    <option value="@c.CountryId">@c.Name</option>
+                }
+            </select>
+
+            <label>State</label>
+            <select asp-for="StateId" class="form-control" id="StateId">
+                <option value="">-- Select State --</option>
+            </select>
+
+            <label>City</label>
+            <select asp-for="CityId" class="form-control" id="CityId">
+                <option value="">-- Select City --</option>
+            </select>
+
+            <label>Photo</label>
+            <input asp-for="Photo" type="file" class="form-control" />
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <button type="button" id="save-employee" class="btn btn-primary">Save Employee</button>
+    </div>
+</form>
+
+<hr />
+
+<!-- Qualifications Section -->
+<div id="qualification-section" style="display:none;">
+    <h4>Qualifications</h4>
+    <button type="button" id="add-qualification" class="btn btn-secondary mb-2">+ Add Qualification</button>
+    <table class="table table-bordered" id="qualifications-table">
+        <thead>
+            <tr>
+                <th>Qualification</th>
+                <th>Year</th>
+                <th>%</th>
+                <th>College</th>
+                <th>Image</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <button type="button" id="submit-qualifications" class="btn btn-success">Submit Qualifications</button>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(function () {
+            const baseApi = "https://localhost:7167/api";
+            const employeeApiUrl = `${baseApi}/Employee`;
+            const qualificationListUrl = `${baseApi}/Qualification/qualification-list`;
+
+            let employeeId = null;
+            let qualificationList = [];
+
+            // ✅ Load qualification list
+            $.getJSON(qualificationListUrl, data => qualificationList = data);
+
+            // ✅ Populate States on Country change
+            $('#CountryId').change(function () {
+                const countryId = $(this).val();
+                $('#StateId').empty().append('<option value="">-- Select State --</option>');
+                $('#CityId').empty().append('<option value="">-- Select City --</option>');
+
+                if (!countryId) return;
+
+                $.ajax({
+                    url: `${baseApi}/Location/states/${countryId}`,
+                    type: "GET",
+                    success: function (states) {
+                        $.each(states, function (i, s) {
+                            $('#StateId').append(`<option value="${s.stateId}">${s.name}</option>`);
+                        });
+                    },
+                    error: function (err) {
+                        alert("Error loading states: " + err.responseText);
+                    }
+                });
+            });
+
+            // ✅ Populate Cities on State change
+            $('#StateId').change(function () {
+                const stateId = $(this).val();
+                const countryId = $('#CountryId').val();
+                $('#CityId').empty().append('<option value="">-- Select City --</option>');
+
+                if (!stateId || !countryId) return;
+
+                $.ajax({
+                    url: `${baseApi}/Location/cities/${countryId}/${stateId}`,
+                    type: "GET",
+                    success: function (cities) {
+                        $.each(cities, function (i, c) {
+                            $('#CityId').append(`<option value="${c.cityId}">${c.name}</option>`);
+                        });
+                    },
+                    error: function (err) {
+                        alert("Error loading cities: " + err.responseText);
+                    }
+                });
+            });
+
+            // ✅ Save Employee
+            $('#save-employee').click(function () {
+                const formData = new FormData($('#employee-form')[0]);
+
+                $.ajax({
+                    url: employeeApiUrl,
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (res) {
+                        employeeId = res.id;
+                        alert("Employee saved successfully. Now add qualifications!");
+                        $('#employee-form :input').prop('disabled', true);
+                        $('#save-employee').hide();
+                        $('#qualification-section').show();
+                    },
+                    error: function (xhr) {
+                        alert('Error saving employee: ' + xhr.responseText);
+                    }
+                });
+            });
+
+            // ✅ Add Qualification Row
+            $('#add-qualification').click(function () {
+                const index = $('#qualifications-table tbody tr').length;
+                const row = `<tr>
+                    <td><select name="Qualifications[${index}].QualificationListId" class="form-control qualification-dropdown"></select></td>
+                    <td><input name="Qualifications[${index}].PassingYear" type="number" class="form-control" /></td>
+                    <td><input name="Qualifications[${index}].Percentage" type="number" step="0.01" class="form-control" /></td>
+                    <td><input name="Qualifications[${index}].CollegeName" class="form-control" /></td>
+                    <td><input type="file" name="Qualifications[${index}].ImageFile" class="form-control" /></td>
+                    <td><button type="button" class="btn btn-danger remove-qualification">Remove</button></td>
+                </tr>`;
+                $('#qualifications-table tbody').append(row);
+                populateQualificationDropdown($('#qualifications-table tbody tr:last .qualification-dropdown'));
+            });
+
+            // ✅ Populate qualification dropdown
+            function populateQualificationDropdown(dropdown) {
+                let options = '<option value="">-- Select Qualification --</option>';
+                $.each(qualificationList, (_, q) =>
+                    options += `<option value="${q.qualificationListId}">${q.qualificationName}</option>`
+                );
+                dropdown.html(options);
+            }
+
+            // ✅ Remove Qualification Row
+            $(document).on('click', '.remove-qualification', function () {
+                $(this).closest('tr').remove();
+            });
+
+            // ✅ Submit Qualifications
+            $('#submit-qualifications').click(function () {
+                if (!employeeId) return alert("Employee not saved yet.");
+
+                const rows = $('#qualifications-table tbody tr');
+                if (rows.length === 0) return alert("Add at least one qualification.");
+
+                function saveQualification(i) {
+                    if (i >= rows.length) {
+                        alert("All qualifications saved successfully!");
+                        window.location.href = '/Employee/Index';
+                        return;
+                    }
+
+                    const row = $(rows[i]);
+                    const formData = new FormData();
+                    formData.append("EmployeeId", employeeId);
+                    formData.append("QualificationListId", row.find('select').val());
+                    formData.append("PassingYear", row.find('input[name$=PassingYear]').val());
+                    formData.append("Percentage", row.find('input[name$=Percentage]').val());
+                    formData.append("CollegeName", row.find('input[name$=CollegeName]').val());
+                    const file = row.find('input[type=file]')[0].files[0];
+                    if (file) formData.append("ImageFile", file);
+
+                    $.ajax({
+                        url: `${baseApi}/Qualification`,
+                        type: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: () => saveQualification(i + 1),
+                        error: (xhr) => alert('Error saving qualification: ' + xhr.responseText)
+                    });
+                }
+
+                saveQualification(0);
+            });
+        });
+    </script>
+}
+

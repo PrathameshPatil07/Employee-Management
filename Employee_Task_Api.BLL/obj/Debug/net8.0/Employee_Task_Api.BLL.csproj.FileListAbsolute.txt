@@ -1,0 +1,15 @@
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\bin\Debug\net8.0\Employee_Task_Api.BLL.deps.json
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\bin\Debug\net8.0\Employee_Task_Api.BLL.dll
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\bin\Debug\net8.0\Employee_Task_Api.BLL.pdb
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\bin\Debug\net8.0\Employee_Task_Api.DAL.dll
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\bin\Debug\net8.0\Employee_Task_Api.DAL.pdb
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\obj\Debug\net8.0\Employee_Task_Api.BLL.csproj.AssemblyReference.cache
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\obj\Debug\net8.0\Employee_Task_Api.BLL.GeneratedMSBuildEditorConfig.editorconfig
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\obj\Debug\net8.0\Employee_Task_Api.BLL.AssemblyInfoInputs.cache
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\obj\Debug\net8.0\Employee_Task_Api.BLL.AssemblyInfo.cs
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\obj\Debug\net8.0\Employee_Task_Api.BLL.csproj.CoreCompileInputs.cache
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\obj\Debug\net8.0\Employee.B8330520.Up2Date
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\obj\Debug\net8.0\Employee_Task_Api.BLL.dll
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\obj\Debug\net8.0\refint\Employee_Task_Api.BLL.dll
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\obj\Debug\net8.0\Employee_Task_Api.BLL.pdb
+D:\.NetProjects\Employee_API\Employee_Task_Api.BLL\obj\Debug\net8.0\ref\Employee_Task_Api.BLL.dll

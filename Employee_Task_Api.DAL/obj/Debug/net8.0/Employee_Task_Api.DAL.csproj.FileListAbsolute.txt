@@ -1,0 +1,14 @@
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\bin\Debug\net8.0\Employee_Task_Api.DAL.deps.json
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\bin\Debug\net8.0\Employee_Task_Api.DAL.runtimeconfig.json
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\bin\Debug\net8.0\Employee_Task_Api.DAL.dll
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\bin\Debug\net8.0\Employee_Task_Api.DAL.pdb
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\obj\Debug\net8.0\Employee_Task_Api.DAL.csproj.AssemblyReference.cache
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\obj\Debug\net8.0\Employee_Task_Api.DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\obj\Debug\net8.0\Employee_Task_Api.DAL.AssemblyInfoInputs.cache
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\obj\Debug\net8.0\Employee_Task_Api.DAL.AssemblyInfo.cs
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\obj\Debug\net8.0\Employee_Task_Api.DAL.csproj.CoreCompileInputs.cache
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\obj\Debug\net8.0\Employee_Task_Api.DAL.dll
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\obj\Debug\net8.0\refint\Employee_Task_Api.DAL.dll
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\obj\Debug\net8.0\Employee_Task_Api.DAL.pdb
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\obj\Debug\net8.0\Employee_Task_Api.DAL.genruntimeconfig.cache
+D:\.NetProjects\Employee_API\Employee_Task_Api.DAL\obj\Debug\net8.0\ref\Employee_Task_Api.DAL.dll

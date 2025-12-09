@@ -1,0 +1,83 @@
+﻿@model Employee_Task_Api.MVC.Models.EmployeeVM
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<div class="card shadow p-4 mt-4">
+    <div class="text-center mb-3">
+        <!-- ✅ Employee Photo -->
+        <img src="https://localhost:7167@(Model.Photo)"
+
+             alt="Employee Photo"
+             class="img-thumbnail rounded-circle border"
+             style="width:150px;height:150px;object-fit:cover;" />
+
+        <h3 class="mt-3">@Model.FirstName @Model.LastName</h3>
+    </div>
+
+    <div class="mb-3">
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Phone:</strong> @Model.Phone</p>
+        <p><strong>Address:</strong> @Model.Address</p>
+    </div>
+
+    <hr />
+
+    <h4 class="mb-3">
+        <i class="bi bi-mortarboard"></i> Qualification Details
+    </h4>
+
+    @if (Model.Qualifications != null && Model.Qualifications.Any())
+    {
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Qualification</th>
+                    <th>College Name</th>
+                    <th>Passing Year</th>
+                    <th>Percentage</th>
+                    <th>Image</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var q in Model.Qualifications)
+                {
+                    <tr>
+                        <td>@q.QualificationName</td>
+                        <td>@q.CollegeName</td>
+                        <td>@q.PassingYear</td>
+                        <td>@($"{q.Percentage:0.00}%")</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(q.Image))
+                            {
+                                <img src="https://localhost:7167@(q.Image)"
+                                     alt="Qualification Image"
+                                     class="img-thumbnail"
+                                     style="width:80px;height:80px;object-fit:cover;border-radius:8px;" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">No Image</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-muted">No qualification details available.</p>
+    }
+
+    <div class="mt-4 text-center">
+        <a asp-action="Index" class="btn btn-secondary me-2">Back to List</a>
+        <a asp-action="Edit" asp-route-id="@Model.EmployeeId" class="btn btn-warning">Edit</a>
+        <a asp-action="DownloadPdf" asp-route-id="@Model.EmployeeId" class="btn btn-primary">
+            <i class="bi bi-file-earmark-pdf"></i> Download PDF
+        </a>
+
+    </div>
+</div>
+
